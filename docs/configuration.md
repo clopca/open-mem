@@ -20,7 +20,9 @@ Settings are resolved in this order (later sources override earlier ones):
 | `OPEN_MEM_PROVIDER` | `google` | AI provider: `google`, `anthropic`, `bedrock`, `openai`, `openrouter` |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | — | API key for Google Gemini ([free](https://aistudio.google.com/apikey)) |
 | `ANTHROPIC_API_KEY` | — | API key for Anthropic |
-| `OPENAI_API_KEY` | — | API key for OpenAI |
+| `OPENAI_API_KEY` | — | API key for the selected OpenAI endpoint |
+| `OPENAI_BASE_URL` | SDK default | API root for OpenAI generation and embeddings, including the path prefix |
+| `OPEN_MEM_OPENAI_API` | SDK default | Set to `chat` for OpenAI-compatible Chat Completions endpoints |
 | `OPENROUTER_API_KEY` | — | API key for OpenRouter |
 | `OPEN_MEM_MODEL` | `gemini-2.5-flash-lite` | Model for AI compression |
 | `OPEN_MEM_FALLBACK_PROVIDERS` | — | Comma-separated fallback providers (e.g., `google,anthropic,openai`) |
