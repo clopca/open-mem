@@ -19,6 +19,17 @@ export interface ModelConfig {
 	provider: ProviderType;
 	model: string;
 	apiKey?: string;
+	/** OpenAI API root, including any path prefix (for example /v1). */
+	baseURL?: string;
+	/** Request Chat Completions instead of the adapter's default API. */
+	openaiApi?: "chat" | "responses";
+}
+
+export function openAIOptions({ apiKey, baseURL }: ModelConfig) {
+	return {
+		apiKey,
+		baseURL: baseURL?.trim() || process.env.OPENAI_BASE_URL?.trim() || undefined,
+	};
 }
 
 // -----------------------------------------------------------------------------
@@ -65,8 +76,9 @@ export function createModel(config: ModelConfig): LanguageModel {
 		case "openai": {
 			// User must install @ai-sdk/openai
 			const { createOpenAI } = require("@ai-sdk/openai");
-			const openai = createOpenAI({ apiKey: config.apiKey });
-			return openai(config.model);
+			const openai = createOpenAI(openAIOptions(config));
+			const api = config.openaiApi ?? process.env.OPEN_MEM_OPENAI_API;
+			return api === "chat" ? openai.chat(config.model) : openai(config.model);
 		}
 		case "google": {
 			// User must install @ai-sdk/google
@@ -100,7 +112,7 @@ export function createEmbeddingModel(config: ModelConfig): EmbeddingModel | null
 			}
 			case "openai": {
 				const { createOpenAI } = require("@ai-sdk/openai");
-				const openai = createOpenAI({ apiKey: config.apiKey });
+				const openai = createOpenAI(openAIOptions(config));
 				return openai.embedding("text-embedding-3-small");
 			}
 			case "bedrock": {

@@ -84,6 +84,29 @@ export OPENAI_API_KEY=sk-...
 export OPEN_MEM_MODEL=gpt-4o
 ```
 
+#### Custom OpenAI endpoints
+
+If a server accepts Chat Completions but returns 404 for `/responses`, changing
+the host alone may still send requests to the wrong path. Set the API root and
+choose the chat transport. For example, to configure a Deftrouter chat model:
+
+```bash
+export OPEN_MEM_PROVIDER=openai
+export OPENAI_BASE_URL=https://api.deftrouter.com/v1
+export OPEN_MEM_MODEL=gpt-6.3-astra
+export OPEN_MEM_OPENAI_API=chat
+```
+
+Set `OPENAI_API_KEY` separately to a key for that endpoint. Only use a host
+trusted to process your project history. For a local gateway, substitute its
+root (for example, `http://localhost:4000/team/v1`) and loaded model. The adapter
+adds `/chat/completions` to the root. Leave off the operation path.
+
+The same API root is used for embeddings. Verify support for
+`text-embedding-3-small` before relying on vector search. Chat support alone
+does not establish embedding support. Unset `OPEN_MEM_OPENAI_API` to restore
+the adapter's default transport.
+
 ### OpenRouter (100+ Models)
 
 ```bash
